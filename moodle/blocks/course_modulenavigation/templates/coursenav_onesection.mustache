@@ -1,0 +1,127 @@
+{{!
+    This file is part of The Course Module Navigation Block
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+    @package    block_course_modulenavigation
+    @copyright  2019 Pimenko <contact@pimenko.com> <pimenko.com>
+    @author     Sylvain Revenu | Nick Papoutsis | Bas Brands | Pimenko
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+{{!
+    @template block-course_modulenavigation/coursenave
+
+    Block template for navigation
+
+    The purpose of this template is render a navigation block in course contexts. This template renders only the current active section.
+
+    Classes required for JS:
+    * none
+
+    Context variables required for this template:
+    * sections Array of course sections containing arrays of modules
+    * courseurl String contain a simple url
+    * coursename String contain a simple course name
+
+    Example context (json):
+    {
+        "sections": [
+            {
+                "number":1,
+                "title":"Topic 1",
+                "url":{},
+                "selected":false,
+                "collapse":false,
+                "onlytitles":false,
+                "modules":[
+                            {
+                                "name":"Test",
+                                "url":{},
+                                "completeclass":"incomplete"
+                            }
+                        ],
+                "hasmodules":true
+            }
+        ],
+        "courseurl" : "https://moodle.org",
+        "coursename" : "Toto is a course name"
+    }
+}}
+<div class="accordion onesection" id="accordion">
+    <div class="backtocourse">
+        <a href="{{{courseurl}}}" class="tocourse">{{coursename}}</a>
+    </div>
+    {{#sections}}
+        {{#selected}}
+            <div class="accordion-item">
+                <!-- Titre de la section -->
+                <h2 class="accordion-header" id="heading{{number}}">
+                    <div class="accordion-button d-flex align-items-center justify-content-between p-0">
+                        <ul class="pagination mb-0 w-100">
+                            {{#hasprev}}
+                                <li class="prev {{prevclass}}">
+                                    <a href="{{prevurl}}" aria-label="Previous" class="p-2">
+                                        <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                </li>
+                            {{/hasprev}}
+                            <li class="sectionname flex-grow-1 text-center">
+                                <a href="{{currurl}}" aria-label="Current" class="p-2 d-block w-100">
+                                    {{{title}}}
+                                </a>
+                            </li>
+                            {{#hasnext}}
+                                <li class="next {{nextclass}}">
+                                    <a href="{{nexturl}}" aria-label="Next" class="p-2">
+                                        <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                </li>
+                            {{/hasnext}}
+                        </ul>
+                    </div>
+                </h2>
+                <div id="collapse{{number}}" class="accordion-collapse collapse show"
+                     aria-labelledby="heading{{number}}" data-bs-parent="#accordion">
+                    <div class="accordion-body p-0">
+                        <ul class="activities">
+                            {{#modules}}
+                                {{^issubsection}}
+                                    {{^onlytitles}}
+                                        <li class="module {{completeclass}}">
+                                            <!-- Nom du module avec completionon -->
+                                            <a href="{{{url}}}" {{#onclick}}onclick="{{onclick}}"{{/onclick}} class="p-2 {{active}} {{#label}}modulenavigationlabel{{/label}}">
+                                                {{#completionon}}
+                                                    <div class="completionbox">
+                                                        <div class="completioncheck {{completeclass}}">
+                                                        </div>
+                                                    </div>
+                                                {{/completionon}}
+                                                <div class="activityname">
+                                                    {{{name}}}
+                                                </div>
+                                            </a>
+                                        </li>
+                                    {{/onlytitles}}
+                                {{/issubsection}}
+                                {{#issubsection}}
+                                    {{> block_course_modulenavigation/subsection }}
+                                {{/issubsection}}
+                            {{/modules}}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        {{/selected}}
+    {{/sections}}
+</div>

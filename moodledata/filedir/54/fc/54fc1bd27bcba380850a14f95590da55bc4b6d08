@@ -1,0 +1,69 @@
+Apa yang dimaksud dengan database?
+A. Kumpulan program komputer
+B. Kumpulan data yang terorganisir dan saling berhubungan
+C. Sistem operasi komputer
+D. Jaringan komputer
+ANSWER: B
+
+Perangkat lunak yang digunakan untuk mengelola database disebut?
+A. Compiler
+B. DBMS
+C. Browser
+D. Editor
+ANSWER: B
+
+Dalam tabel database, baris disebut juga dengan?
+A. Field
+B. Record
+C. Attribute
+D. Key
+ANSWER: B
+
+Kolom dalam tabel database disebut?
+A. Record
+B. Tuple
+C. Field
+D. Row
+ANSWER: C
+
+Kunci utama yang digunakan untuk membedakan setiap data dalam tabel disebut?
+A. Foreign Key
+B. Primary Key
+C. Candidate Key
+D. Alternate Key
+ANSWER: B
+
+Relasi antar tabel dalam database digunakan untuk?
+A. Menghapus data
+B. Menghubungkan data antar tabel
+C. Menyimpan program
+D. Membuat tampilan
+ANSWER: B
+
+SQL merupakan singkatan dari?
+A. Structured Question Language
+B. Structured Query Language
+C. System Query Logic
+D. Simple Query Language
+ANSWER: B
+
+Perintah SQL untuk menampilkan data adalah?
+A. INSERT
+B. UPDATE
+C. SELECT
+D. DELETE
+ANSWER: C
+
+Perintah SQL yang digunakan untuk menambahkan data ke tabel adalah?
+A. INSERT
+B. SELECT
+C. CREATE
+D. DROP
+ANSWER: A
+
+Diagram yang digunakan untuk menggambarkan hubungan antar entitas dalam database adalah?
+A. Flowchart
+B. ERD
+C. DFD
+D. UML
+ANSWER: B
